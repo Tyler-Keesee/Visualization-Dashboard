@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Visualization Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<main>
+<header><div><h1>Visualization Dashboard</h1><p class="sub">Explore your CSV data locally. Nothing leaves this browser.</p></div><div class="actions"><label class="primary" for="csv">Import CSV</label><input id="csv" type="file" accept=".csv,text/csv" aria-label="Import CSV"><button id="sample" type="button">Load sample</button><button id="export" type="button">Export filtered CSV</button></div></header>
+<p id="status" role="status">Sample dataset loaded.</p>
+<section class="filters" aria-label="Data filters">
+<label>Search labels<input id="search" type="search" placeholder="Search" autocomplete="off"></label>
+<label>Sort rows<select id="sort"><option value="original">Original order</option><option value="asc">Value: low to high</option><option value="desc">Value: high to low</option><option value="label">Label: A to Z</option></select></label>
+</section>
+<section class="metrics" aria-label="Summary statistics">
+<div><span>Rows</span><strong id="count">—</strong></div>
+<div><span>Total</span><strong id="total">—</strong></div>
+<div><span>Average</span><strong id="avg">—</strong></div>
+</section>
+<section class="panel"><h2>Totals by label</h2><p class="sub">The chart displays the 20 largest absolute totals. All matching rows remain in the table.</p><div id="chart" aria-label="Totals by label"></div></section>
+<section class="panel"><div class="table-head"><h2>Source data</h2><span id="rows-label"></span></div><div class="table-wrap"><table><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details><summary>CSV format and limits</summary><p>Use two columns named <code>label,value</code> in that order. Values can be signed decimal or scientific-notation numbers. Labels can contain commas or quotes if quoted correctly. Maximum 1 MiB and 5,000 data rows. Files stay in memory; reload to clear.</p><pre>label,value
+North,120
+South,-30
+"East, Inc.",85</pre></details>
+</main>
+</body>
+</html>
